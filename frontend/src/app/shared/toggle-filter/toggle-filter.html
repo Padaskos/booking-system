@@ -1,0 +1,12 @@
+<div class="toggle-filter">
+  @for (option of options(); track option.value) {
+    <button
+      class="toggle-filter__option"
+      type="button"
+      [class.toggle-filter__option--active]="option.value === selectedValue()"
+      (click)="select(option.value)"
+    >
+      {{ option.label }}
+    </button>
+  }
+</div>

@@ -1,0 +1,10 @@
+<header class="page-header">
+  <div class="page-header__left-group">
+    <ng-content select="[slot=left]" />
+    <h1 class="page-header__title">{{ title() }}</h1>
+  </div>
+
+  <div class="page-header__right">
+    <ng-content />
+  </div>
+</header>

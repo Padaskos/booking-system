@@ -1,0 +1,48 @@
+@if (filters().length || toggle() || actions().length) {
+  <section class="page-toolbar">
+    <div class="page-toolbar__filters">
+      @for (filter of filters(); track filter.id) {
+        @if (filter.type === 'search') {
+          <app-search-filter
+            [value]="filter.value"
+            [placeholder]="filter.placeholder"
+            (valueChanged)="onFilterChanged(filter.id, $event)"
+          />
+        }
+
+        @if (filter.type === 'select') {
+          <app-select-filter
+            [label]="filter.label"
+            [value]="filter.value"
+            [options]="filter.options"
+            (valueChanged)="onFilterChanged(filter.id, $event)"
+          />
+        }
+      }
+    </div>
+
+    @if (toggle(); as toolbarToggle) {
+      <div class="page-toolbar__toggle">
+        <app-toggle-filter
+          [options]="toolbarToggle.options"
+          [selectedValue]="toolbarToggle.selectedValue"
+          (valueChanged)="onToggleChanged($event)"
+        />
+      </div>
+    }
+
+    <div class="page-toolbar__actions">
+      @for (action of actions(); track action.label) {
+        <button
+          class="page-toolbar__action"
+          type="button"
+          [class.page-toolbar__action--primary]="action.priority === 'primary'"
+          [disabled]="action.disabled"
+          (click)="onActionSelected(action)"
+        >
+          {{ action.label }}
+        </button>
+      }
+    </div>
+  </section>
+}

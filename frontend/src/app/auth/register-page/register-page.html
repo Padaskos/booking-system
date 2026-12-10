@@ -1,0 +1,19 @@
+<div class="auth-container">
+  <form class="auth-card" (ngSubmit)="register()">
+    <h1>{{ text.auth.title }}</h1>
+    <div class="form-group">
+      <input type="text" [(ngModel)]="username" name="username" [placeholder]="text.auth.register.username" required>
+    </div>
+    <div class="form-group">
+      <input type="email" [(ngModel)]="email" name="email" [placeholder]="text.auth.register.email" required>
+    </div>
+    <div class="form-group">
+      <input type="password" [(ngModel)]="password" name="password" [placeholder]="text.auth.register.password" required>
+    </div>
+    <div class="form-group">
+      <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" [placeholder]="text.auth.register.confirmPassword" required>
+    </div>
+    <button type="submit" class="auth-button auth-button--primary">{{ text.auth.register.submit }}</button>
+    <a routerLink="/login" class="auth-button">{{ text.auth.register.loginPrompt }}</a>
+  </form>
+</div>

@@ -1,0 +1,78 @@
+<section class="resource-detail">
+  @if (resource(); as selectedResource) {
+    <div class="resource-detail__image" aria-hidden="true">R</div>
+
+    @if (facade.isEditMode()) {
+      <form class="resource-detail__content" [formGroup]="editForm" (ngSubmit)="submitEdit()">
+        <label class="resource-detail__field">
+          <span class="resource-detail__field-label">{{ text.resources.edit.fields.name }}</span>
+          <input class="resource-detail__input" type="text" formControlName="name" />
+        </label>
+
+        <div class="resource-detail__field">
+          <span class="resource-detail__field-label">{{ text.resources.edit.fields.type }}</span>
+          <span class="resource-detail__field-readonly">{{ selectedResource.type }}</span>
+        </div>
+
+        <label class="resource-detail__field">
+          <span class="resource-detail__field-label">{{ text.resources.edit.fields.location }}</span>
+          <input class="resource-detail__input" type="text" formControlName="location" />
+        </label>
+
+        <label class="resource-detail__field resource-detail__field--full">
+          <span class="resource-detail__field-label">{{ text.resources.edit.fields.description }}</span>
+          <textarea class="resource-detail__textarea" rows="4" formControlName="description"></textarea>
+        </label>
+        @if (auth.isAdmin()) {
+          <div class="resource-detail__status-toggle">
+            <app-toggle-filter
+              [options]="statusOptions()"
+              [selectedValue]="editActiveStatus ? 'true' : 'false'"
+              (valueChanged)="onStatusChanged($event)"
+            />
+          </div>
+        }
+      </form>
+    } @else {
+      <div class="resource-detail__content">
+        <h2 class="resource-detail__title">{{ selectedResource.name }}</h2>
+
+        <div class="resource-detail__meta">
+          <span>{{ selectedResource.type }}</span>
+          <span>{{ selectedResource.location }}</span>
+        </div>
+
+        <p class="resource-detail__description">
+          {{ selectedResource.description }}
+        </p>
+      </div>
+
+      @if (facade.isBookingFormOpen()) {
+        <hr class="resource-detail__divider" />
+
+        <div class="resource-detail__booking-form">
+          <app-create-booking-form />
+        </div>
+      }
+    }
+
+    <div class="resource-detail__actions">
+      @for (action of actions(); track action.label) {
+        <button
+          class="resource-detail__action"
+          type="button"
+          [class.resource-detail__action--primary]="action.priority === 'primary'"
+          [disabled]="action.disabled"
+          (click)="onActionClicked(action)"
+        >
+          {{ action.label }}
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="resource-detail__no-selection">
+      <div class="resource-detail__image resource-detail__image--empty" aria-hidden="true">R</div>
+      <p>{{ text.resources.states.noSelection }}</p>
+    </div>
+  }
+</section>

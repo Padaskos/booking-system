@@ -6,7 +6,7 @@ import io.github.padaskos.bookingsystem.resource.ResourceType;
 import java.util.UUID;
 
 public record ResourceResponse(
-        UUID Id,
+        UUID id,
         String name,
         String description,
         String location,

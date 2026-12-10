@@ -1,0 +1,36 @@
+<section class="booking-list">
+  @if (loading()) {
+    <p class="booking-list__state">Loading bookings...</p>
+  } @else if (error()) {
+    <p class="booking-list__state booking-list__state--error">{{ error() }}</p>
+  } @else if (!bookings().length) {
+    <p class="booking-list__state">No bookings found.</p>
+  } @else {
+    <div class="booking-list__items">
+      @for (booking of bookings(); track booking.id) {
+        <button
+          class="booking-list__item"
+          type="button"
+          [class.booking-list__item--selected]="booking.id === selectedId()"
+          (click)="bookingSelected.emit(booking.id)"
+        >
+          <span class="booking-list__name">{{ booking.resourceName ?? booking.userEmail ?? '—' }}</span>
+
+          <span class="booking-list__time">
+            {{ booking.startTime | bookingDate }}<br />
+            {{ booking.endTime | bookingDate }}
+          </span>
+        </button>
+      }
+    </div>
+  }
+
+  @if (hasMultiplePages()) {
+    <app-pagination
+      [page]="page()"
+      [totalPages]="totalPages()"
+      (previous)="previousPage.emit()"
+      (next)="nextPage.emit()"
+    />
+  }
+</section>

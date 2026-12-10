@@ -1,0 +1,11 @@
+<label class="select-filter">
+  <select
+    class="select-filter__select"
+    [value]="value()"
+    (change)="onChange($any($event.target).value)"
+  >
+    @for (option of options(); track option.value) {
+      <option [value]="option.value">{{ option.label }}</option>
+    }
+  </select>
+</label>

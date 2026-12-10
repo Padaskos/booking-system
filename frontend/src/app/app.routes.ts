@@ -1,15 +1,52 @@
-import { Routes } from '@angular/router';
+import {Routes} from '@angular/router';
+import {authGuard} from './core/auth/auth.guard';
 
 export const routes: Routes = [
   {
+    path: 'resources',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./resources/resources-page/resources-page').then(
+        component => component.ResourcesPage,
+      ),
+  },
+  {
+    path: 'resources/:resourceId/bookings',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./bookings/bookings-page/bookings-page').then(
+        component => component.BookingsPage,
+      ),
+  },
+  {
+    path: 'bookings',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./bookings/bookings-page/bookings-page').then(
+        component => component.BookingsPage,
+      ),
+  },
+  {
     path: 'login',
     loadComponent: () =>
-      import('./features/auth/login/login')
-        .then(component => component.Login)
+      import('./auth/login-page/login-page').then(
+        component => component.LoginPage,
+      ),
+  },
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./auth/register-page/register-page').then(
+        component => component.RegisterPage,
+      ),
   },
   {
     path: '',
-    redirectTo: 'login',
-    pathMatch: 'full'
-  }
+    redirectTo: 'resources',
+    pathMatch: 'full',
+  },
+  {
+    path: '**',
+    redirectTo: 'resources',
+  },
 ];

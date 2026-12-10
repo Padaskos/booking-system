@@ -1,0 +1,11 @@
+<section class="master-detail" [class.master-detail--single]="!detailVisible()">
+  <div class="master-detail__master">
+    <ng-content select="[master]" />
+  </div>
+
+  @if (detailVisible()) {
+    <div class="master-detail__detail">
+      <ng-content select="[detail]" />
+    </div>
+  }
+</section>

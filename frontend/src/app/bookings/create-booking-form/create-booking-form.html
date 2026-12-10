@@ -1,0 +1,34 @@
+<form class="create-booking-form" [formGroup]="form" (ngSubmit)="submit()">
+  <h3 class="create-booking-form__title">Create Booking</h3>
+
+
+  <label class="create-booking-form__field">
+    <span>Start time</span>
+    <input type="datetime-local" formControlName="startTime" />
+    @if (hasError('startTime', 'required')) {
+      <span class="create-booking-form__error">Start time is required.</span>
+    }
+    @if (hasError('startTime', 'invalidDate')) {
+      <span class="create-booking-form__error">Start time is not a valid date.</span>
+    }
+    @if (hasError('startTime', 'startInPast')) {
+      <span class="create-booking-form__error">Start time must be in the future.</span>
+    }
+  </label>
+
+  <label class="create-booking-form__field">
+    <span>End time</span>
+    <input type="datetime-local" formControlName="endTime" />
+    @if (hasError('endTime', 'required')) {
+      <span class="create-booking-form__error">End time is required.</span>
+    }
+    @if (hasEndBeforeStartError()) {
+      <span class="create-booking-form__error">End time must be after the start time.</span>
+    }
+  </label>
+
+  <label class="create-booking-form__field">
+    <span>Description</span>
+    <textarea rows="3" placeholder="Booking description" formControlName="bookingDescription"></textarea>
+  </label>
+</form>
