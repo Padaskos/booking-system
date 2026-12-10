@@ -1,0 +1,62 @@
+<section class="booking-detail">
+  @if (booking(); as selectedBooking) {
+    <div class="booking-detail__image" aria-hidden="true">B</div>
+
+    <div class="booking-detail__content">
+      @if (selectedBooking.resourceName) {
+        <h2 class="booking-detail__title">{{ selectedBooking.resourceName }}</h2>
+      }
+
+      @if (selectedBooking.userEmail) {
+        <p class="booking-detail__user-email">{{ selectedBooking.userEmail }}</p>
+      }
+
+      <div class="booking-detail__meta">
+        @if (selectedBooking.resourceType) {
+          <span>{{ selectedBooking.resourceType }}</span>
+        }
+        @if (selectedBooking.resourceLocation) {
+          <span>{{ selectedBooking.resourceLocation }}</span>
+        }
+      </div>
+
+      <h3 class="booking-detail__subtitle">
+        {{ text.bookings.fields.description }}
+      </h3>
+
+      <p class="booking-detail__description">
+        {{ selectedBooking.bookingDescription }}
+      </p>
+
+      <p class="booking-detail__period">
+        {{ selectedBooking.startTime | bookingDate }} – {{ selectedBooking.endTime | bookingDate }}
+      </p>
+    </div>
+
+    <div class="booking-detail__actions">
+      <button
+        class="booking-detail__action booking-detail__action--primary"
+        type="button"
+        (click)="onViewResourceClicked()"
+      >
+        {{ text.bookings.actions.viewResource }}
+      </button>
+
+      @if (selectedBooking.period === 'UPCOMING') {
+        <button
+          class="booking-detail__action"
+          [class.booking-detail__action--confirming]="confirmingCancel()"
+          type="button"
+          (click)="onCancelBookingClicked()"
+        >
+          {{ confirmingCancel() ? text.bookings.actions.confirmCancel : text.bookings.actions.cancelBooking }}
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="booking-detail__no-selection">
+      <div class="booking-detail__image booking-detail__image--empty" aria-hidden="true">B</div>
+      <p>{{ text.bookings.states.noSelection }}</p>
+    </div>
+  }
+</section>

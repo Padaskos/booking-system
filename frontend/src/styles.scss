@@ -1,0 +1,116 @@
+:root {
+  --color-page-bg: #edf4ea;
+  --color-surface: #fbfdf8;
+  --color-surface-muted: #dfead9;
+  --color-surface-soft: #eef6e9;
+  --color-surface-strong: #cadbc2;
+
+  --color-primary: #315c49;
+  --color-primary-hover: #264a3a;
+  --color-accent: #a67c52;
+  --color-accent-hover: #8d6845;
+
+  --color-text-primary: #26352f;
+  --color-text-secondary: #68746e;
+  --color-text-on-dark: #f8f4ec;
+  --color-border: #b8c9b0;
+
+  --color-success: #477a5a;
+  --color-warning: #b17b35;
+  --color-error: #a94442;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --shadow-sm: 0 2px 6px rgb(38 53 47 / 8%);
+  --shadow-md: 0 6px 18px rgb(38 53 47 / 12%);
+
+  --sidebar-width: 5rem;
+  --content-max-width: 90rem;
+
+  --control-height: 2.25rem;
+  --page-header-height: 3rem;
+  --page-toolbar-height: 2.75rem;
+  --page-content-offset: calc(var(--page-header-height) + var(--page-toolbar-height) + var(--space-4));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: var(--color-page-bg);
+  color: var(--color-text-primary);
+  font-family:
+    Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+button,
+input,
+select,
+textarea {
+  &:focus-visible {
+    outline: 3px solid rgb(49 92 73 / 25%);
+    outline-offset: 2px;
+  }
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}

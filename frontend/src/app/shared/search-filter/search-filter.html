@@ -1,0 +1,9 @@
+<label class="search-filter">
+  <input
+    class="search-filter__input"
+    type="search"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    (input)="onInput($any($event.target).value)"
+  />
+</label>

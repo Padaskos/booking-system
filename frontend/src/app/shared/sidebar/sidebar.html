@@ -1,0 +1,54 @@
+<aside class="sidebar">
+  <div class="sidebar__logo" aria-label="Booking System">BS</div>
+
+  <nav class="sidebar__nav" aria-label="Main navigation">
+    <a
+      class="sidebar__icon"
+      routerLink="/resources"
+      routerLinkActive="sidebar__icon--active"
+      aria-label="Resources"
+      title="Resources"
+    >
+      Res
+    </a>
+
+    <a
+      class="sidebar__icon"
+      routerLink="/bookings"
+      routerLinkActive="sidebar__icon--active"
+      aria-label="Bookings"
+      title="Bookings"
+    >
+      Bk
+    </a>
+  </nav>
+
+  <div class="sidebar__spacer"></div>
+
+  <div class="sidebar__profile">
+    @if (menuOpen()) {
+      <div class="sidebar__menu" role="menu">
+        <button
+          class="sidebar__menu-action"
+          type="button"
+          [disabled]="auth.logoutLoading()"
+          (click)="logout()"
+        >
+          {{ auth.logoutLoading() ? text.loggingOut : text.logout }}
+        </button>
+      </div>
+    }
+    <button
+      class="sidebar__icon"
+      type="button"
+      aria-label="Profile"
+      title="Profile"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >Me</button>
+  </div>
+</aside>
+
+@if (menuOpen()) {
+  <div class="sidebar__overlay" (click)="closeMenu()" aria-hidden="true"></div>
+}

@@ -1,0 +1,32 @@
+<section class="resource-list">
+  @if (loading()) {
+    <p class="resource-list__state">Loading resources...</p>
+  } @else if (error()) {
+    <p class="resource-list__state resource-list__state--error">{{ error() }}</p>
+  } @else if (!resources().length) {
+    <p class="resource-list__state">No resources found.</p>
+  } @else {
+    <div class="resource-list__items">
+      @for (resource of resources(); track resource.id) {
+        <button
+          class="resource-list__item"
+          type="button"
+          [class.resource-list__item--selected]="resource.id === selectedId()"
+          (click)="resourceSelected.emit(resource.id)"
+        >
+          <span>{{ resource.name }}</span>
+          <span class="resource-list__type">{{ resource.type }}</span>
+        </button>
+      }
+    </div>
+  }
+
+  @if (hasMultiplePages()) {
+    <app-pagination
+      [page]="page()"
+      [totalPages]="totalPages()"
+      (previous)="previousPage.emit()"
+      (next)="nextPage.emit()"
+    />
+  }
+</section>

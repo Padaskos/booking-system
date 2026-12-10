@@ -1,0 +1,36 @@
+<app-page-shell>
+  <app-page-header [title]="pageTitle()">
+    @if (isResourceMode()) {
+      <button slot="left" class="bookings-page__back" type="button" (click)="onBackClicked()">←</button>
+    }
+    <span>{{ text.app.title }}</span>
+  </app-page-header>
+
+  <app-page-toolbar
+    [toggle]="toolbarToggle()"
+    [actions]="toolbarActions"
+    (toggleChanged)="onToggleChanged($event)"
+  />
+
+  <app-master-detail>
+    <app-booking-list
+      master
+      [bookings]="facade.bookings()"
+      [selectedId]="facade.selectedId()"
+      [loading]="facade.loading()"
+      [error]="facade.error()"
+      [page]="facade.pageNumber()"
+      [totalPages]="facade.totalPages()"
+      (bookingSelected)="facade.selectBooking($event)"
+      (previousPage)="facade.previousPage()"
+      (nextPage)="facade.nextPage()"
+    />
+
+    <app-booking-detail
+      detail
+      [booking]="facade.selectedBooking()"
+      (viewResource)="onViewResource($event)"
+      (cancelBooking)="facade.cancelBooking($event)"
+    />
+  </app-master-detail>
+</app-page-shell>

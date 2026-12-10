@@ -1,0 +1,106 @@
+.booking-detail {
+  position: relative;
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  grid-template-columns: 12rem 1fr;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+.booking-detail__image {
+  display: grid;
+  width: 10rem;
+  height: 10rem;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 4rem;
+}
+
+.booking-detail__image--empty {
+  opacity: 0.6;
+}
+
+.booking-detail__content {
+  min-width: 0;
+}
+
+.booking-detail__title {
+  margin-bottom: var(--space-3);
+  text-decoration: underline;
+}
+
+.booking-detail__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.booking-detail__subtitle {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-primary);
+  font-size: 1rem;
+}
+
+.booking-detail__description {
+  max-width: 34rem;
+  color: var(--color-text-primary);
+}
+
+.booking-detail__period {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.booking-detail__actions {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.booking-detail__action {
+  display: inline-flex;
+  min-width: 11rem;
+  height: var(--control-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0 var(--space-3);
+  background: var(--color-surface-soft);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.booking-detail__action--primary {
+  background: var(--color-surface);
+}
+
+.booking-detail__action--confirming {
+  background: var(--color-danger, #c0392b);
+  border-color: var(--color-danger, #c0392b);
+  color: #fff;
+}
+
+.booking-detail__no-selection {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-secondary);
+  text-align: center;
+}

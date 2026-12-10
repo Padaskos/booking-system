@@ -1,0 +1,38 @@
+<app-page-shell>
+  <app-page-header [title]="text.resources.title">
+    <span>{{ text.app.title }}</span>
+  </app-page-header>
+
+  <app-page-toolbar
+    [filters]="toolbarFilters()"
+    [toggle]="toolbarToggle()"
+    [actions]="toolbarActions()"
+    (filterChanged)="onFilterChanged($event)"
+    (toggleChanged)="onToggleChanged($event)"
+    (actionSelected)="onActionSelected($event)"
+  />
+
+  <app-master-detail>
+    <app-resource-list
+      master
+      [resources]="facade.resources()"
+      [selectedId]="facade.selectedId()"
+      [loading]="facade.loading()"
+      [error]="facade.error()"
+      [page]="facade.pageNumber()"
+      [totalPages]="facade.totalPages()"
+      (resourceSelected)="facade.selectResource($event)"
+      (previousPage)="facade.previousPage()"
+      (nextPage)="facade.nextPage()"
+    />
+
+    @if (facade.viewMode() === 'CREATE') {
+      <app-create-resource-form detail />
+    } @else {
+      <app-resource-detail
+        detail
+        [resource]="facade.selectedResource()"
+      />
+    }
+  </app-master-detail>
+</app-page-shell>

@@ -56,6 +56,11 @@ public class AuthController {
         return authService.getUserDetailsByEmail(authentication.getName());
     }
 
+    @GetMapping("/me")
+    public UserDetailsResponse getCurrentUser(Authentication authentication) {
+        return authService.getUserDetailsByEmail(authentication.getName());
+    }
+
     private @NonNull Authentication getAuthentication(LoginRequest request) {
         return authenticationManager.authenticate(
                 UsernamePasswordAuthenticationToken.unauthenticated(

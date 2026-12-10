@@ -1,0 +1,10 @@
+<div
+  class="toast"
+  [class.toast--success]="message().state === ToastState.Success"
+  [class.toast--error]="message().state === ToastState.Error"
+  [class.toast--warning]="message().state === ToastState.Warning"
+  [class.toast--info]="message().state === ToastState.Info"
+>
+  <span class="toast__text">{{ message().text }}</span>
+  <button class="toast__close" type="button" (click)="dismiss()">✕</button>
+</div>

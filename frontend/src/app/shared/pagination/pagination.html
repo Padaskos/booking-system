@@ -1,0 +1,25 @@
+@if (hasMultiplePages()) {
+  <div class="pagination">
+    <button
+      class="pagination__button"
+      type="button"
+      [disabled]="!canGoPrevious()"
+      (click)="goPrevious()"
+    >
+      ‹
+    </button>
+
+    <span class="pagination__status">
+      Page {{ displayPage() }} of {{ totalPages() }}
+    </span>
+
+    <button
+      class="pagination__button"
+      type="button"
+      [disabled]="!canGoNext()"
+      (click)="goNext()"
+    >
+      ›
+    </button>
+  </div>
+}

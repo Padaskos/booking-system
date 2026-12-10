@@ -1,0 +1,39 @@
+<section class="create-resource-form">
+  <div class="create-resource-form__image">▣</div>
+
+  <form class="create-resource-form__content" [formGroup]="form" (ngSubmit)="create()">
+    <h2 class="create-resource-form__title">Create Resource</h2>
+
+    <label class="create-resource-form__field">
+      <span>Name</span>
+      <input type="text" placeholder="Resource name" formControlName="name" />
+    </label>
+
+    <label class="create-resource-form__field">
+      <span>Type</span>
+      <select formControlName="type">
+        <option value="">Choose type</option>
+        <option value="ROOM">Room</option>
+        <option value="LAPTOP">Laptop</option>
+        <option value="CAMERA">Camera</option>
+        <option value="CAR">Car</option>
+      </select>
+    </label>
+
+    <label class="create-resource-form__field">
+      <span>Location</span>
+      <input type="text" placeholder="Location" formControlName="location" />
+    </label>
+
+    <label class="create-resource-form__field">
+      <span>Description</span>
+      <textarea rows="4" placeholder="Description" formControlName="description"></textarea>
+    </label>
+
+    <div class="create-resource-form__actions">
+      <button class="create-resource-form__action create-resource-form__action--primary" type="submit" [disabled]="form.invalid || resourceFacade.loading()">
+        Create Resource
+      </button>
+    </div>
+  </form>
+</section>

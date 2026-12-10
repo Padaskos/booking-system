@@ -15,6 +15,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockCookie;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.ResultActions;
@@ -26,7 +28,9 @@ import tools.jackson.databind.ObjectMapper;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.cookie;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 
@@ -175,6 +179,80 @@ public class AuthIntegrationTest {
                 Arguments.of(new LoginRequest("paris@poab.be", "short")),
                 Arguments.of(new LoginRequest("paris@poab.be", "a".repeat(73)))
         );
+    }
+
+    @Test
+    void authenticatedSession_shouldAccessProtectedEndpoint() throws Exception {
+        registerTestUser();
+        MvcResult loginResult = performLogin(new LoginRequest("paris@poab.be", "123password123"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        MockHttpSession session = (MockHttpSession) loginResult.getRequest().getSession(false);
+
+        mockMvc.perform(get("/api/resources").session(session))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void logout_shouldReturn204() throws Exception {
+        registerTestUser();
+        MvcResult loginResult = performLogin(new LoginRequest("paris@poab.be", "123password123"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        MockHttpSession session = (MockHttpSession) loginResult.getRequest().getSession(false);
+
+        mockMvc.perform(post("/api/auth/logout").session(session))
+                .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void logout_shouldInvalidateSession() throws Exception {
+        registerTestUser();
+        MvcResult loginResult = performLogin(new LoginRequest("paris@poab.be", "123password123"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        MockHttpSession session = (MockHttpSession) loginResult.getRequest().getSession(false);
+
+        mockMvc.perform(post("/api/auth/logout").session(session))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/resources"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void logout_shouldExpireJsessionidCookie() throws Exception {
+        registerTestUser();
+        MvcResult loginResult = performLogin(new LoginRequest("paris@poab.be", "123password123"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        MockHttpSession session = (MockHttpSession) loginResult.getRequest().getSession(false);
+
+        mockMvc.perform(post("/api/auth/logout")
+                        .session(session)
+                        .cookie(new MockCookie("JSESSIONID", session.getId())))
+                .andExpect(status().isNoContent())
+                .andExpect(cookie().maxAge("JSESSIONID", 0));
+    }
+
+    @Test
+    void logout_repeatedLogout_shouldNotReturn500() throws Exception {
+        registerTestUser();
+        MvcResult loginResult = performLogin(new LoginRequest("paris@poab.be", "123password123"))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        MockHttpSession session = (MockHttpSession) loginResult.getRequest().getSession(false);
+
+        mockMvc.perform(post("/api/auth/logout").session(session))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(post("/api/auth/logout"))
+                .andExpect(result -> assertThat(result.getResponse().getStatus()).isNotEqualTo(500));
     }
 }
 
